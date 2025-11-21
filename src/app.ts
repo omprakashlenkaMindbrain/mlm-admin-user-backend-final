@@ -44,6 +44,10 @@ app.use("/", kycrouter);
 app.use("/", planrouter);
 
 app.listen(port, async () => {
+  console.log("hello") //printing
   await connectDB();
+  console.log("hello") //not printing
+
   logger.info(` Server running at http://localhost:${port}`);
+  console.log(` Server running at http://localhost:${port}`);
 });

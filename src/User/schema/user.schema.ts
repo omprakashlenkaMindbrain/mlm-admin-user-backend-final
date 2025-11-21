@@ -22,10 +22,15 @@ export const createUserSchema = z.object({
 
       // Optional referral / tracking fields
       trackingId: z.string().regex(/^BLO\d+$/, "Invalid referral ID format (e.g., BLO0001)").optional().nullable(),
-
-    
+      legPosition: z
+        .enum(["left", "right"], {
+          error: "Leg position must be either 'left' or 'right' "
+        })
+        .optional(),
     })
-    .strict(),
+
+
+  .strict(),
 });
 
 

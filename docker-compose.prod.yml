@@ -4,10 +4,10 @@ services:
   app:
     build:
       context: .
-      dockerfile: Do0pckerfile
+      dockerfile: Dockerfile
     container_name: mlm-backend
     ports:
-      - "8030:8030"
+      - "8080:8080"
     restart: always
     env_file:
       - .env 

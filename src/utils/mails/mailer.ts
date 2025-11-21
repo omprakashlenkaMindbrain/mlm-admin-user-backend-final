@@ -1,11 +1,13 @@
-import  nodemailer  from 'nodemailer';
-import config from "config";
+import nodemailer from 'nodemailer';
 
+import dontenv from 'dotenv';
+dontenv.config();
 export const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.zoho.in",
+  port: 465,
+  secure: true,
   auth: {
-    user: config.get('EMAIL_USER'),
-    pass: config.get('EMAIL_PASS'),
+    user: process.env.EMAIL_USER,  // admin@mybmpl.com
+    pass: process.env.EMAIL_PASS,
   },
 });
-

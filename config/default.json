@@ -1,7 +1,7 @@
 {
   "MODE": "prod",
-  "port": 8030,
-  "dbURL": "mongodb+srv://abinashmindbrain_db_user:zWN6vUYKs7wFbViC@cluster0.gpntqp7.mongodb.net/?appName=Cluster0",
+  "port": 8080,
+  "dbURL": "mongodb+srv://myBmpl:QO43gDtvhsiTn2kG@mybmpl.yrfpiek.mongodb.net/?appName=myBmpl",
   "saltWorkFactor": 10,
   "accessTokenTtl": "15m",
   "refreshTokenTtl": "1y",
@@ -12,8 +12,8 @@
   "CLOUDINARY_API_SECRET": "Is9Zi2tNg5wC7oYyCheTsx-lJZU",
 
   "APP_NAME": "mlm",
-  "EMAIL_USER": "abinash.mindbrain@gmail.com",
-  "EMAIL_PASS": "sbik fyxp dpxc tfvy",
-  "EMAIL_SENT": false,
-  "ADMIN_EMAIL": "nayakabinash746@gmail.com"
+  "EMAIL_USER": "admin@mybmpl.com",
+  "EMAIL_PASS": "geGh r07Y QunU",
+  "EMAIL_SENT": true,
+  "ADMIN_EMAIL": "admin@mybmpl.com"
 }

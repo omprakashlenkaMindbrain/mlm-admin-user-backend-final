@@ -21,6 +21,7 @@ const planSchema = new mongoose.Schema<Iplan>({
     },
     payment_ss:{
         type:String,
+        required:true,
     }
 },{timestamps:true})
 

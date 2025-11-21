@@ -11,7 +11,7 @@ export async function sendMail({
 }) {
   try {
     await transporter.sendMail({
-      from: `"My App" <${process.env.SMTP_USER}>`,
+      from: `"MyBMPL" <${process.env.ADMIN_EMAIL}>`,
       to,
       subject,
       html,

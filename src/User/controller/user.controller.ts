@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import logger from "../../utils/logger";
 import { CreateUserInput } from "../schema/user.schema";
 import { UpdateUserInput } from '../schema/user.update.schema';
-import { createUser, updateUser } from "../services/user.service";
+import { createUser2, getDownlineTree, updateUser } from "../services/user.service";
 
 
 //for creating user
@@ -12,7 +12,9 @@ export async function createUserHandler(
 ) {
   try {
     logger.info(req.body);
-    const user = await createUser(req.body);
+    // const user = await createUser(req.body);
+    const user = await createUser2(req.body);
+
 
     return res.status(201).json({
       success: true,
@@ -53,5 +55,18 @@ export async function updateUserHandler(
   } catch (error: any) {
     logger.error("Error updating user:", error.message);
     return res.status(500).json({ message: "Something went wrong" });
+  }
+}
+
+
+
+//
+export async function getDownlineHandler(req: Request, res: Response) {
+  try {
+    const { memId } = req.params;
+    const tree = await getDownlineTree(memId);
+    res.json({ success: true, data: tree });
+  } catch (error: any) {
+    res.status(400).json({ success: false, message: error.message });
   }
 }

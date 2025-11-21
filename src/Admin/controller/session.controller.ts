@@ -154,13 +154,84 @@ export const getAllUsersWithKycAndPlan = async (req: Request, res: Response) => 
     });
   }
 };
+// export const updateKycStatus = async (req: Request, res: Response) => {
+//   try {
+//     const { id } = req.params; // id = user's _id (whose KYC admin is updating)
+//     const { status, adminComment } = req.body;
+
+//     // ✅ Validate status
+//     if (!["approved", "rejected"].includes(status)) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Invalid status. Allowed values: approved, rejected",
+//       });
+//     }
+
+//     // ✅ Find KYC for this user
+//     const existingKyc = await kycmodel.findOne({ userid: id });
+//     if (!existingKyc) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "KYC record not found for this user",
+//       });
+//     }
+
+//     // ✅ Update KYC
+//     existingKyc.status = status;
+//     existingKyc.adminComment = adminComment || "";
+//     await existingKyc.save();
+
+//     // ✅ Fetch user info for email
+//     const user = await UserModel.findById(existingKyc.userid).lean();
+//     if (!user) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "User not found for this KYC record",
+//       });
+//     }
+
+//     // ✅ Send email to user about KYC status
+//     if (user.email) {
+//       await sendMail({
+//         to: user.email,
+//         subject: "KYC Status Update",
+//         html: `
+//           <p>Dear ${user.name || "User"},</p>
+//           <p>Your KYC status has been <strong>${status.toUpperCase()}</strong>.</p>
+//           ${
+//             adminComment
+//               ? `<p><strong>Admin Comment:</strong> ${adminComment}</p>`
+//               : ""
+//           }
+//           <p>Thank you for using our service.</p>
+//         `,
+//       });
+//     }
+
+//     return res.status(200).json({
+//       success: true,
+//       message: `KYC ${status} successfully`,
+//       data: existingKyc,
+      
+//     });
+//   } catch (error: any) {
+//     console.error("Error updating KYC:", error);
+//     return res.status(500).json({
+//       success: false,
+//       message: "Internal Server Error",
+//       error: error.message,
+//     });
+//   }
+// };
+
+
+
 export const updateKycStatus = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params; // id = user's _id (whose KYC admin is updating)
+    const { id } = req.params; // user's _id
     const { status, adminComment } = req.body;
-    console.log("Hello world") 
 
-    // ✅ Validate status
+    // Validate status
     if (!["approved", "rejected"].includes(status)) {
       return res.status(400).json({
         success: false,
@@ -168,30 +239,36 @@ export const updateKycStatus = async (req: Request, res: Response) => {
       });
     }
 
-    // ✅ Find KYC for this user
-    const existingKyc = await kycmodel.findOne({ userid: id });
+    // Find existing KYC
+    let existingKyc = await kycmodel.findOne({ userid: id });
+
+    // If KYC not found → Create one automatically
     if (!existingKyc) {
-      return res.status(404).json({
-        success: false,
-        message: "KYC record not found for this user",
+      existingKyc = new kycmodel({
+        userid: id,
+        status: status,
+        adminComment: adminComment || "",
+        documents: [],  // optional
       });
+
+      await existingKyc.save();
+    } else {
+      // Update existing KYC
+      existingKyc.status = status;
+      existingKyc.adminComment = adminComment || "";
+      await existingKyc.save();
     }
 
-    // ✅ Update KYC
-    existingKyc.status = status;
-    existingKyc.adminComment = adminComment || "";
-    await existingKyc.save();
-
-    // ✅ Fetch user info for email
-    const user = await UserModel.findById(existingKyc.userid).lean();
+    // Get user info for email
+    const user = await UserModel.findById(id).lean();
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: "User not found for this KYC record",
+        message: "User not found",
       });
     }
 
-    // ✅ Send email to user about KYC status
+    // Send email to user
     if (user.email) {
       await sendMail({
         to: user.email,
@@ -204,7 +281,7 @@ export const updateKycStatus = async (req: Request, res: Response) => {
               ? `<p><strong>Admin Comment:</strong> ${adminComment}</p>`
               : ""
           }
-          <p>Thank you for using our service.</p>
+          <p>Thank you.</p>
         `,
       });
     }
@@ -213,8 +290,8 @@ export const updateKycStatus = async (req: Request, res: Response) => {
       success: true,
       message: `KYC ${status} successfully`,
       data: existingKyc,
-      
     });
+
   } catch (error: any) {
     console.error("Error updating KYC:", error);
     return res.status(500).json({

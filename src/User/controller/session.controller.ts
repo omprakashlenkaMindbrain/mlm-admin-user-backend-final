@@ -94,7 +94,7 @@ export async function getUserSessionsHandler(_req:Request, res: Response) {
   }
 }
 
-export async function deleteSessionHandler(res: Response) {
+export async function deleteSessionHandler(_req:Request, res: Response) {
   const sessionId = res.locals.user.session;
 
   await SessionModel.findByIdAndDelete(sessionId);

@@ -1,5 +1,4 @@
-import { Document } from 'mongoose'
-import mongoose from 'mongoose'
+import mongoose, { Document } from 'mongoose'
 
 
 export interface Ikyc extends Document{
@@ -18,11 +17,11 @@ const kycSchema = new mongoose.Schema<Ikyc>({
     },
     adhara_img:{
         type:String,
-        required:true
+        // required:true
     },
     pan_img:{
         type:String,
-        required:true,
+        // required:true,
     },
     status: {
       type: String,
