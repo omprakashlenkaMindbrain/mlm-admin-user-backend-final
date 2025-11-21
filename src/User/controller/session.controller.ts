@@ -44,7 +44,7 @@ if (!user) {
     httpOnly: true,
     secure: true,
     sameSite: "strict",
-    maxAge: 365 * 24 * 60 * 60 * 1000 // 1 year
+    maxAge: 365 * 24 * 60 * 60 * 1000 
   });
 
   return res.send({accessToken,refreshToken});

@@ -1,7 +1,7 @@
-import { Request, Response, NextFunction } from "express";
-import { findSessions } from "../services/session.service";
+import { NextFunction, Request, Response } from "express";
 import mongoose from "mongoose";
 import { verifyJwt } from "../../utils/jwt.utils";
+import { findSessions } from "../services/session.service";
 
 
 

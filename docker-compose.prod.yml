@@ -4,7 +4,7 @@ services:
   app:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Do0pckerfile
     container_name: mlm-backend
     ports:
       - "8030:8030"
